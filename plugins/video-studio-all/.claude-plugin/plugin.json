@@ -1,0 +1,33 @@
+{
+  "name": "video-studio-all",
+  "version": "0.1.0",
+  "description": "Bundle: installs ALL 20 packs (~200 skills) in one go: story, style, engines, 3D, ComfyUI, VFX, sound, music.",
+  "author": {
+    "name": "hbharmal43",
+    "url": "https://github.com/hbharmal43"
+  },
+  "homepage": "https://github.com/hbharmal43/claude-video-skills",
+  "license": "MIT",
+  "dependencies": [
+    "video-studio",
+    "reanimate",
+    "motion-design",
+    "motionmaxxing",
+    "cinetic",
+    "huashu-art-motion",
+    "anidoodle",
+    "pixelfx",
+    "shader-skills",
+    "webgpu-threejs-tsl",
+    "remotion",
+    "hyperframes",
+    "blender-agent-skills",
+    "cartoon-3d-short",
+    "cinematic-director",
+    "short-drama",
+    "seedance-storyboard",
+    "comfy",
+    "elevenlabs",
+    "bitwize-music"
+  ]
+}

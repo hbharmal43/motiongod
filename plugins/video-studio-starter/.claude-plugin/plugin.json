@@ -1,0 +1,21 @@
+{
+  "name": "video-studio-starter",
+  "version": "0.1.0",
+  "description": "Bundle: the essentials. video-studio router + HyperFrames, Remotion, cinetic, motion-design, motionmaxxing, reanimate, ElevenLabs.",
+  "author": {
+    "name": "hbharmal43",
+    "url": "https://github.com/hbharmal43"
+  },
+  "homepage": "https://github.com/hbharmal43/claude-video-skills",
+  "license": "MIT",
+  "dependencies": [
+    "video-studio",
+    "hyperframes",
+    "remotion",
+    "motion-design",
+    "motionmaxxing",
+    "cinetic",
+    "reanimate",
+    "elevenlabs"
+  ]
+}

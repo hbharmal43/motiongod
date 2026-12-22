@@ -16,16 +16,11 @@ script → storyboard → look → build → VFX → sound → sync → captions
 
 ```bash
 /plugin marketplace add hbharmal43/claude-video-skills
-/plugin install video-studio@claude-video-skills        # the router + library skills
-/plugin install hyperframes@claude-video-skills         # then whatever engines/tools you want
+/plugin install video-studio-starter@claude-video-skills   # 8 essentials, or:
+/plugin install video-studio-all@claude-video-skills       # everything (all 20 plugins)
 ```
 
-Install **everything** in one go:
-
-```bash
-./scripts/install-all.sh          # macOS / Linux / Git Bash
-./scripts/install-all.ps1         # Windows PowerShell
-```
+See [How to use](#how-to-use) for what each bundle contains. The scripts `./scripts/install-all.sh` / `./scripts/install-all.ps1` do the same from a terminal (`claude plugin …`).
 
 Each upstream plugin is pinned to a known-good commit. Skills are namespaced (`/hyperframes:hyperframes`, `/remotion:remotion-create`…), so identical names never collide.
 
@@ -50,25 +45,28 @@ cp -r plugins/video-studio/skills/* ~/.claude/skills/
 
 ## How to use
 
-**1. Install once.** Plugins install at user level, so they work in every project.
+**1. Add the marketplace, then pick a bundle.** Plugins install at user level, so they work in every project.
 
 ```
 /plugin marketplace add hbharmal43/claude-video-skills
-/plugin install video-studio@claude-video-skills
+
+/plugin install video-studio-starter@claude-video-skills   # recommended: 8 essentials
+# or
+/plugin install video-studio-all@claude-video-skills       # everything: all 20 packs, ~200 skills
+
 /reload-plugins
 ```
 
-> Adding the marketplace only makes the plugins available. You still need `/plugin install` for each one you want.
+| Install | You get |
+|---|---|
+| `video-studio` | Just the director/router and the 10 library skills (Manim, FFmpeg, librosa, WhisperX, Openverse…) |
+| `video-studio-starter` | `video-studio` + HyperFrames, Remotion, cinetic, motion-design, motionmaxxing, reanimate, ElevenLabs |
+| `video-studio-all` | Every pack in this marketplace, including Blender, ComfyUI, shaders, Suno music, and the story/drama packs |
+| `<any pack>` | One pack on its own, e.g. `/plugin install blender-agent-skills@claude-video-skills` |
 
-**2. Add the engine you'll build with.** `video-studio` is the director, and the specialists live in the other plugins. A good starter set:
+> Adding the marketplace only makes the plugins available. A bundle installs its plugins for you. Uninstalling a bundle leaves them in place; run `claude plugin prune` to remove the ones nothing needs anymore.
 
-```
-/plugin install hyperframes@claude-video-skills      # HTML → video (easiest)
-/plugin install motion-design@claude-video-skills    # timing / easing taste
-/plugin install elevenlabs@claude-video-skills       # voiceover / SFX (needs API key)
-```
-
-Or install all 20 with `./scripts/install-all.ps1` (Windows) or `./scripts/install-all.sh` (macOS/Linux).
+**2. Add anything else à la carte** whenever a job needs it, e.g. `/plugin install comfy@claude-video-skills`.
 
 **3. Ask in plain words.** No command is needed, because Claude picks up `video-studio` from its description:
 
@@ -160,8 +158,9 @@ These are installed from pip/npm/your package manager, not vendored.
 ## Repo layout
 
 ```
-.claude-plugin/marketplace.json   # one marketplace, 20 plugins, commit-pinned
+.claude-plugin/marketplace.json   # one marketplace: 20 plugins + 2 bundles, commit-pinned
 plugins/video-studio/             # original skills (router + 10 reference skills)
+plugins/video-studio-{starter,all}/ # bundle plugins (dependencies only)
 vendor/                           # 20 upstream repos as shallow git submodules
 scripts/install-all.{sh,ps1}      # install every plugin in one go
 scripts/update-pins.sh            # bump submodules + marketplace SHAs to latest upstream
