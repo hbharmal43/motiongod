@@ -1,0 +1,10 @@
+{
+  "name": "video-studio",
+  "version": "0.1.0",
+  "description": "Master router for AI animation and video production, plus reference skills for Manim, FFmpeg, librosa, WhisperX, Openverse, three.quarks, react-postprocessing, Tweakpane, EffectCraft and the mg-styles-15 style index.",
+  "author": { "name": "hbharmal43", "url": "https://github.com/hbharmal43" },
+  "homepage": "https://github.com/hbharmal43/claude-video-skills",
+  "repository": "https://github.com/hbharmal43/claude-video-skills",
+  "license": "MIT",
+  "keywords": ["video", "animation", "motion-graphics", "remotion", "hyperframes", "manim", "ffmpeg", "captions", "vfx"]
+}

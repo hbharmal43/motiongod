@@ -1,0 +1,131 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "claude-video-skills",
+  "description": "One-stop marketplace for AI animation, motion graphics and video production: storyboard, animate, VFX, sound, captions and export.",
+  "owner": { "name": "hbharmal43", "url": "https://github.com/hbharmal43" },
+  "plugins": [
+    {
+      "name": "video-studio",
+      "description": "Master router plus reference skills for Manim, FFmpeg, librosa, WhisperX, Openverse, three.quarks, react-postprocessing, Tweakpane and EffectCraft.",
+      "category": "pipeline",
+      "source": "./plugins/video-studio"
+    },
+
+    {
+      "name": "reanimate",
+      "description": "Reverse-engineer any animation (URL, screen recording, gif, Lottie) frame by frame into your codebase.",
+      "category": "rebuild",
+      "source": { "source": "github", "repo": "NiazMorshed2007/reanimate", "sha": "3f7a55a2986a84ca2173e86ee9127eefe31d046d" }
+    },
+    {
+      "name": "motion-design",
+      "description": "LottieFiles motion principles: timing, easing, choreography like a trained animator.",
+      "category": "craft",
+      "source": { "source": "github", "repo": "LottieFiles/motion-design-skill", "sha": "d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb" }
+    },
+    {
+      "name": "motionmaxxing",
+      "description": "Turn AI-slop motion into senior-designer motion graphics films.",
+      "category": "craft",
+      "source": { "source": "github", "repo": "Tejashmakwana/motionmaxxing", "sha": "8c8ec0f2a6f6c9a0da15cd24f7b1298ab298368c" }
+    },
+    {
+      "name": "cinetic",
+      "description": "Cinematic launch films, product videos, logo stings and UI walkthroughs from code.",
+      "category": "films",
+      "source": { "source": "github", "repo": "Leonxlnx/cinetic", "sha": "f4bbfc844877891fe92279d47b7874fb44d485ae" }
+    },
+    {
+      "name": "huashu-art-motion",
+      "description": "Paintings that move: 35+ art styles and 9 explainer grammars, animated in code (Chinese docs).",
+      "category": "art",
+      "source": { "source": "github", "repo": "alchaincyf/huashu-art-motion", "sha": "a97c45018d46e950d56d61981138e08f4e092909" }
+    },
+    {
+      "name": "anidoodle",
+      "description": "Code-drawn illustrations, loops, explainers and films in 32 styles with scores and narration.",
+      "category": "art",
+      "source": { "source": "github", "repo": "alexgreensh/anidoodle", "sha": "4ae27d2c281fcfd01bce87ab13dc5ad4df81a795" }
+    },
+    {
+      "name": "pixelfx",
+      "description": "244 pixel-art effects and sprite animations in code, plus a skill that makes more.",
+      "category": "vfx",
+      "source": { "source": "github", "repo": "patch-gg/pixelfx", "sha": "5294518ce7c72e48b6100a744596e0acf57f2826" }
+    },
+    {
+      "name": "shader-skills",
+      "description": "Procedural GLSL: Shadertoy, SDF raymarching, noise, water, clouds.",
+      "category": "vfx",
+      "source": { "source": "github", "repo": "gokayfem/shader-skills", "sha": "a936077bad8d4e6bdd9b1ee42a5b6bded1eb9643" }
+    },
+    {
+      "name": "webgpu-threejs-tsl",
+      "description": "Three.js WebGPU renderer, TSL node materials, compute particles and post-processing.",
+      "category": "vfx",
+      "source": { "source": "github", "repo": "dgreenheck/webgpu-claude-skill", "sha": "af2319bd01bb7cc881267a9ef42cafdaf5e9029d" }
+    },
+    {
+      "name": "remotion",
+      "description": "Official Remotion skills: create, animate, caption and render videos in React.",
+      "category": "engines",
+      "source": { "source": "github", "repo": "remotion-dev/skills", "sha": "a3f4098a2afd0e13f6a6f8c8760e275f75457ea9" }
+    },
+    {
+      "name": "hyperframes",
+      "description": "HeyGen HyperFrames: write HTML, get a video. Registry of ~450 blocks, media, music, SFX, TTS.",
+      "category": "engines",
+      "source": { "source": "github", "repo": "heygen-com/hyperframes", "sha": "55338342c4af98ba34550c6f8585935d95e8ef82" }
+    },
+    {
+      "name": "blender-agent-skills",
+      "description": "28 professional Blender 5.3 skills: modeling, rigging, animation, simulation, lighting, rendering.",
+      "category": "3d",
+      "source": { "source": "github", "repo": "EL4CTEO/blender-skills", "sha": "1a1cc6c49312f9f370aae86f52b7b907f29c94f6" }
+    },
+    {
+      "name": "cartoon-3d-short",
+      "description": "Viral vertical animated shorts: 2D cartoon characters in a painted 3D world.",
+      "category": "films",
+      "source": { "source": "github", "repo": "mromidev/claude-animated-shorts", "sha": "e3b817b6afc6cd413466d43f11ba31209e034bbf" }
+    },
+    {
+      "name": "cinematic-director",
+      "description": "Script in, shot list and keyframe/video prompts out.",
+      "category": "story",
+      "source": { "source": "github", "repo": "wuwangzhang1216/DirectorSKILL", "sha": "c65ae0d14457053efb1e354c7e7f7e120d97fad1" }
+    },
+    {
+      "name": "short-drama",
+      "description": "Idea or novel to episodes: scripts, character sheets, storyboards, image/video prompts, edit (Chinese docs).",
+      "category": "story",
+      "source": { "source": "github", "repo": "zenstory-ai/drama-skills", "sha": "82a1ce5750138ada79be6904d1ec72d6a285105d" }
+    },
+    {
+      "name": "seedance-storyboard",
+      "description": "Story to storyboard to Seedance 2.0 shot prompts (Chinese docs).",
+      "category": "story",
+      "source": { "source": "github", "repo": "liangdabiao/Seedance2-Storyboard-Generator", "sha": "d8eb796c18ca9d2a6e5880b0b8c0167da4ab6353" },
+      "skills": ["./.claude/skills/"]
+    },
+    {
+      "name": "comfy",
+      "description": "ComfyUI MCP: Claude builds and runs Comfy graphs (Flux, WAN, LTX, Qwen, video upscale, LoRA training).",
+      "category": "generative",
+      "source": { "source": "git-subdir", "url": "https://github.com/artokun/comfyui-mcp.git", "path": "plugin", "sha": "f4c4077c257d55d8084d63b895bfc5644b1108d9" }
+    },
+    {
+      "name": "elevenlabs",
+      "description": "Official ElevenLabs skills: text-to-speech, sound effects, music, dubbing, voice changer, transcription.",
+      "category": "sound",
+      "source": { "source": "github", "repo": "elevenlabs/skills", "sha": "0bdec02ae1e9ba27c9e876d2b0e5377ac2de3017" },
+      "skills": ["./"]
+    },
+    {
+      "name": "bitwize-music",
+      "description": "Full Suno album pipeline: lyrics, generation, mixing, mastering, music videos, release.",
+      "category": "sound",
+      "source": { "source": "github", "repo": "bitwize-music-studio/claude-ai-music-skills", "sha": "8e0e19c0fe7072830ba2918e351102c3c0be9dc4" }
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+[submodule "vendor/reanimate"]
+	path = vendor/reanimate
+	url = https://github.com/NiazMorshed2007/reanimate.git
+	shallow = true
+[submodule "vendor/motion-design-skill"]
+	path = vendor/motion-design-skill
+	url = https://github.com/LottieFiles/motion-design-skill.git
+	shallow = true
+[submodule "vendor/mg-styles-15"]
+	path = vendor/mg-styles-15
+	url = https://github.com/Vincentwei1021/mg-styles-15.git
+	shallow = true
+[submodule "vendor/huashu-art-motion"]
+	path = vendor/huashu-art-motion
+	url = https://github.com/alchaincyf/huashu-art-motion.git
+	shallow = true
+[submodule "vendor/anidoodle"]
+	path = vendor/anidoodle
+	url = https://github.com/alexgreensh/anidoodle.git
+	shallow = true
+[submodule "vendor/cinetic"]
+	path = vendor/cinetic
+	url = https://github.com/Leonxlnx/cinetic.git
+	shallow = true
+[submodule "vendor/motionmaxxing"]
+	path = vendor/motionmaxxing
+	url = https://github.com/Tejashmakwana/motionmaxxing.git
+	shallow = true
+[submodule "vendor/blender-skills"]
+	path = vendor/blender-skills
+	url = https://github.com/EL4CTEO/blender-skills.git
+	shallow = true
+[submodule "vendor/remotion-skills"]
+	path = vendor/remotion-skills
+	url = https://github.com/remotion-dev/skills.git
+	shallow = true
+[submodule "vendor/hyperframes"]
+	path = vendor/hyperframes
+	url = https://github.com/heygen-com/hyperframes.git
+	shallow = true
+[submodule "vendor/claude-animated-shorts"]
+	path = vendor/claude-animated-shorts
+	url = https://github.com/mromidev/claude-animated-shorts.git
+	shallow = true
+[submodule "vendor/DirectorSKILL"]
+	path = vendor/DirectorSKILL
+	url = https://github.com/wuwangzhang1216/DirectorSKILL.git
+	shallow = true
+[submodule "vendor/drama-skills"]
+	path = vendor/drama-skills
+	url = https://github.com/zenstory-ai/drama-skills.git
+	shallow = true
+[submodule "vendor/Seedance2-Storyboard-Generator"]
+	path = vendor/Seedance2-Storyboard-Generator
+	url = https://github.com/liangdabiao/Seedance2-Storyboard-Generator.git
+	shallow = true
+[submodule "vendor/pixelfx"]
+	path = vendor/pixelfx
+	url = https://github.com/patch-gg/pixelfx.git
+	shallow = true
+[submodule "vendor/shader-skills"]
+	path = vendor/shader-skills
+	url = https://github.com/gokayfem/shader-skills.git
+	shallow = true
+[submodule "vendor/webgpu-claude-skill"]
+	path = vendor/webgpu-claude-skill
+	url = https://github.com/dgreenheck/webgpu-claude-skill.git
+	shallow = true
+[submodule "vendor/comfyui-mcp"]
+	path = vendor/comfyui-mcp
+	url = https://github.com/artokun/comfyui-mcp.git
+	shallow = true
+[submodule "vendor/elevenlabs-skills"]
+	path = vendor/elevenlabs-skills
+	url = https://github.com/elevenlabs/skills.git
+	shallow = true
+[submodule "vendor/claude-ai-music-skills"]
+	path = vendor/claude-ai-music-skills
+	url = https://github.com/bitwize-music-studio/claude-ai-music-skills.git
+	shallow = true

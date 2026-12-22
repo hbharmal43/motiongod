@@ -1,0 +1,129 @@
+# claude-video-skills
+
+**One repo for everything an AI agent needs to make animation, motion graphics and video:** storyboard → style → animate → VFX → sound → beat-sync → captions → export.
+
+It bundles **20 upstream skill packs (192 skills)** plus **11 original skills**, including a master `video-studio` router that picks the right tool for every stage. It works with Claude Code and any agent that reads `SKILL.md`.
+
+```
+script → storyboard → look → build → VFX → sound → sync → captions → export → review
+```
+
+---
+
+## Install
+
+### Option A: Claude Code plugin marketplace (recommended)
+
+```bash
+/plugin marketplace add hbharmal43/claude-video-skills
+/plugin install video-studio@claude-video-skills        # the router + library skills
+/plugin install hyperframes@claude-video-skills         # then whatever engines/tools you want
+```
+
+Install **everything** in one go:
+
+```bash
+./scripts/install-all.sh          # macOS / Linux / Git Bash
+./scripts/install-all.ps1         # Windows PowerShell
+```
+
+Each upstream plugin is pinned to a known-good commit. Skills are namespaced (`/hyperframes:hyperframes`, `/remotion:remotion-create`…), so identical names never collide.
+
+### Option B: clone everything locally
+
+```bash
+git clone --recursive --shallow-submodules https://github.com/hbharmal43/claude-video-skills
+# or pick only the sources you want:
+git clone https://github.com/hbharmal43/claude-video-skills && cd claude-video-skills
+git submodule update --init --depth 1 vendor/hyperframes vendor/reanimate
+```
+
+All 20 upstream repos live in `vendor/` as git submodules. Two of them are large because they ship demo media: `mg-styles-15` (~570 MB) and `hyperframes` (~560 MB).
+
+### Option C: just the original skills, no plugin system
+
+```bash
+cp -r plugins/video-studio/skills/* ~/.claude/skills/
+```
+
+---
+
+## Start here
+
+Ask your agent for a video. The **`video-studio`** skill loads first, locks the brief (aspect, length, fps, deliverable), picks one engine, and routes each stage to its specialist. See [`plugins/video-studio/skills/video-studio/SKILL.md`](plugins/video-studio/skills/video-studio/SKILL.md). Every one of the 192 upstream skills is indexed in [`references/catalog.md`](plugins/video-studio/skills/video-studio/references/catalog.md).
+
+---
+
+## What's inside
+
+### Original skills (`video-studio` plugin)
+
+| Skill | What it does |
+|---|---|
+| `video-studio` | Master router: brief → pipeline → right skill for each stage |
+| `mg-styles` | 15 proven motion styles with one-shot prompts, rubric, render harness |
+| `manim` | Formulas, graphs and math explainers as smooth animation |
+| `ffmpeg` | Encode, mux, loudness-normalize, burn captions, resize, GIF, concat |
+| `librosa` | Beats, downbeats, onsets, energy → `beatmap.json` so motion hits the music |
+| `whisperx` | Word-level captions → SRT, ASS karaoke, words JSON |
+| `openverse` | Free, openly licensed music, SFX and images, with auto attribution |
+| `three-quarks` | Particle VFX for three.js: fire, smoke, sparks, trails |
+| `react-postprocessing` | Bloom, DOF, chromatic aberration, grain for react-three-fiber |
+| `tweakpane` | Live sliders for timing, easing and color; export presets |
+| `effectcraft` | Rust-native motion graphics and compositing |
+
+### Upstream skill packs
+
+| Stage | Plugin | Source | Skills | License |
+|---|---|---|---|---|
+| Story | `cinematic-director` | [wuwangzhang1216/DirectorSKILL](https://github.com/wuwangzhang1216/DirectorSKILL) | 1 | MIT |
+| Story | `short-drama` | [zenstory-ai/drama-skills](https://github.com/zenstory-ai/drama-skills) | 12 | MIT |
+| Story | `seedance-storyboard` | [liangdabiao/Seedance2-Storyboard-Generator](https://github.com/liangdabiao/Seedance2-Storyboard-Generator) | 1 | none † |
+| Rebuild | `reanimate` | [NiazMorshed2007/reanimate](https://github.com/NiazMorshed2007/reanimate) | 1 | MIT |
+| Craft | `motion-design` | [LottieFiles/motion-design-skill](https://github.com/LottieFiles/motion-design-skill) | 1 | MIT |
+| Craft | `motionmaxxing` | [Tejashmakwana/motionmaxxing](https://github.com/Tejashmakwana/motionmaxxing) | 1 | Apache-2.0 |
+| Style | *(indexed by `mg-styles`)* | [Vincentwei1021/mg-styles-15](https://github.com/Vincentwei1021/mg-styles-15) | n/a | MIT |
+| Style | `huashu-art-motion` | [alchaincyf/huashu-art-motion](https://github.com/alchaincyf/huashu-art-motion) | 1 | MIT |
+| Style | `anidoodle` | [alexgreensh/anidoodle](https://github.com/alexgreensh/anidoodle) | 1 | Apache-2.0 |
+| Engine | `hyperframes` | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | 9 | Apache-2.0 |
+| Engine | `remotion` | [remotion-dev/skills](https://github.com/remotion-dev/skills) | 14 | none † |
+| Engine | `cinetic` | [Leonxlnx/cinetic](https://github.com/Leonxlnx/cinetic) | 1 | MIT |
+| Engine | `cartoon-3d-short` | [mromidev/claude-animated-shorts](https://github.com/mromidev/claude-animated-shorts) | 1 | MIT |
+| 3D | `blender-agent-skills` | [EL4CTEO/blender-skills](https://github.com/EL4CTEO/blender-skills) | 28 | MIT |
+| Gen-AI | `comfy` | [artokun/comfyui-mcp](https://github.com/artokun/comfyui-mcp) | 42 | MIT |
+| VFX | `pixelfx` | [patch-gg/pixelfx](https://github.com/patch-gg/pixelfx) | 1 | MIT |
+| VFX | `shader-skills` | [gokayfem/shader-skills](https://github.com/gokayfem/shader-skills) | 1 | MIT |
+| VFX | `webgpu-threejs-tsl` | [dgreenheck/webgpu-claude-skill](https://github.com/dgreenheck/webgpu-claude-skill) | 1 | none † |
+| Sound | `elevenlabs` | [elevenlabs/skills](https://github.com/elevenlabs/skills) | 12 | MIT |
+| Sound | `bitwize-music` | [bitwize-music-studio/claude-ai-music-skills](https://github.com/bitwize-music-studio/claude-ai-music-skills) | 63 | CC0-1.0 |
+
+† No license published upstream. This repo only **links** to those repos (as a submodule and a marketplace pointer) and does not copy their files. All rights stay with their authors.
+
+### Libraries covered by the original skills
+
+[Manim](https://github.com/ManimCommunity/manim) · [FFmpeg](https://github.com/FFmpeg/FFmpeg) · [librosa](https://github.com/librosa/librosa) · [WhisperX](https://github.com/m-bain/whisperX) · [Openverse API](https://api.openverse.org/v1/) · [three.quarks](https://github.com/Alchemist0823/three.quarks) · [react-postprocessing](https://github.com/pmndrs/react-postprocessing) · [Tweakpane](https://github.com/cocopon/tweakpane) · [EffectCraft](https://github.com/storytold/effectcraft)
+
+These are installed from pip/npm/your package manager, not vendored.
+
+---
+
+## Repo layout
+
+```
+.claude-plugin/marketplace.json   # one marketplace, 20 plugins, commit-pinned
+plugins/video-studio/             # original skills (router + 10 reference skills)
+vendor/                           # 20 upstream repos as shallow git submodules
+scripts/install-all.{sh,ps1}      # install every plugin in one go
+scripts/update-pins.sh            # bump submodules + marketplace SHAs to latest upstream
+```
+
+## Updating upstream
+
+```bash
+./scripts/update-pins.sh     # pulls latest upstream, rewrites the SHAs in marketplace.json
+git diff                     # review, then commit
+```
+
+## Credits
+
+All upstream skills belong to their authors. See [THIRD_PARTY.md](THIRD_PARTY.md). Original content in this repo is MIT-licensed ([LICENSE](LICENSE)).
