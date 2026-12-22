@@ -24,8 +24,8 @@
       "description": "Reverse-engineer any animation (URL, screen recording, gif, Lottie) frame by frame into your codebase.",
       "category": "rebuild",
       "source": {
-        "source": "github",
-        "repo": "NiazMorshed2007/reanimate",
+        "source": "url",
+        "url": "https://github.com/NiazMorshed2007/reanimate.git",
         "sha": "3f7a55a2986a84ca2173e86ee9127eefe31d046d"
       }
     },
@@ -34,8 +34,8 @@
       "description": "LottieFiles motion principles: timing, easing, choreography like a trained animator.",
       "category": "craft",
       "source": {
-        "source": "github",
-        "repo": "LottieFiles/motion-design-skill",
+        "source": "url",
+        "url": "https://github.com/LottieFiles/motion-design-skill.git",
         "sha": "d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb"
       }
     },
@@ -44,8 +44,8 @@
       "description": "Turn AI-slop motion into senior-designer motion graphics films.",
       "category": "craft",
       "source": {
-        "source": "github",
-        "repo": "Tejashmakwana/motionmaxxing",
+        "source": "url",
+        "url": "https://github.com/Tejashmakwana/motionmaxxing.git",
         "sha": "8c8ec0f2a6f6c9a0da15cd24f7b1298ab298368c"
       }
     },
@@ -54,8 +54,8 @@
       "description": "Cinematic launch films, product videos, logo stings and UI walkthroughs from code.",
       "category": "films",
       "source": {
-        "source": "github",
-        "repo": "Leonxlnx/cinetic",
+        "source": "url",
+        "url": "https://github.com/Leonxlnx/cinetic.git",
         "sha": "f4bbfc844877891fe92279d47b7874fb44d485ae"
       }
     },
@@ -64,8 +64,8 @@
       "description": "Paintings that move: 35+ art styles and 9 explainer grammars, animated in code (Chinese docs).",
       "category": "art",
       "source": {
-        "source": "github",
-        "repo": "alchaincyf/huashu-art-motion",
+        "source": "url",
+        "url": "https://github.com/alchaincyf/huashu-art-motion.git",
         "sha": "a97c45018d46e950d56d61981138e08f4e092909"
       }
     },
@@ -74,8 +74,8 @@
       "description": "Code-drawn illustrations, loops, explainers and films in 32 styles with scores and narration.",
       "category": "art",
       "source": {
-        "source": "github",
-        "repo": "alexgreensh/anidoodle",
+        "source": "url",
+        "url": "https://github.com/alexgreensh/anidoodle.git",
         "sha": "4ae27d2c281fcfd01bce87ab13dc5ad4df81a795"
       }
     },
@@ -84,8 +84,8 @@
       "description": "244 pixel-art effects and sprite animations in code, plus a skill that makes more.",
       "category": "vfx",
       "source": {
-        "source": "github",
-        "repo": "patch-gg/pixelfx",
+        "source": "url",
+        "url": "https://github.com/patch-gg/pixelfx.git",
         "sha": "5294518ce7c72e48b6100a744596e0acf57f2826"
       }
     },
@@ -94,8 +94,8 @@
       "description": "Procedural GLSL: Shadertoy, SDF raymarching, noise, water, clouds.",
       "category": "vfx",
       "source": {
-        "source": "github",
-        "repo": "gokayfem/shader-skills",
+        "source": "url",
+        "url": "https://github.com/gokayfem/shader-skills.git",
         "sha": "a936077bad8d4e6bdd9b1ee42a5b6bded1eb9643"
       }
     },
@@ -104,8 +104,8 @@
       "description": "Three.js WebGPU renderer, TSL node materials, compute particles and post-processing.",
       "category": "vfx",
       "source": {
-        "source": "github",
-        "repo": "dgreenheck/webgpu-claude-skill",
+        "source": "url",
+        "url": "https://github.com/dgreenheck/webgpu-claude-skill.git",
         "sha": "af2319bd01bb7cc881267a9ef42cafdaf5e9029d"
       }
     },
@@ -114,8 +114,8 @@
       "description": "Official Remotion skills: create, animate, caption and render videos in React.",
       "category": "engines",
       "source": {
-        "source": "github",
-        "repo": "remotion-dev/skills",
+        "source": "url",
+        "url": "https://github.com/remotion-dev/skills.git",
         "sha": "a3f4098a2afd0e13f6a6f8c8760e275f75457ea9"
       }
     },
@@ -124,8 +124,8 @@
       "description": "HeyGen HyperFrames: write HTML, get a video. Registry of ~450 blocks, media, music, SFX, TTS.",
       "category": "engines",
       "source": {
-        "source": "github",
-        "repo": "heygen-com/hyperframes",
+        "source": "url",
+        "url": "https://github.com/heygen-com/hyperframes.git",
         "sha": "55338342c4af98ba34550c6f8585935d95e8ef82"
       }
     },
@@ -134,8 +134,8 @@
       "description": "28 professional Blender 5.3 skills: modeling, rigging, animation, simulation, lighting, rendering.",
       "category": "3d",
       "source": {
-        "source": "github",
-        "repo": "EL4CTEO/blender-skills",
+        "source": "url",
+        "url": "https://github.com/EL4CTEO/blender-skills.git",
         "sha": "1a1cc6c49312f9f370aae86f52b7b907f29c94f6"
       }
     },
@@ -144,8 +144,8 @@
       "description": "Viral vertical animated shorts: 2D cartoon characters in a painted 3D world.",
       "category": "films",
       "source": {
-        "source": "github",
-        "repo": "mromidev/claude-animated-shorts",
+        "source": "url",
+        "url": "https://github.com/mromidev/claude-animated-shorts.git",
         "sha": "e3b817b6afc6cd413466d43f11ba31209e034bbf"
       }
     },
@@ -154,8 +154,8 @@
       "description": "Script in, shot list and keyframe/video prompts out.",
       "category": "story",
       "source": {
-        "source": "github",
-        "repo": "wuwangzhang1216/DirectorSKILL",
+        "source": "url",
+        "url": "https://github.com/wuwangzhang1216/DirectorSKILL.git",
         "sha": "c65ae0d14457053efb1e354c7e7f7e120d97fad1"
       }
     },
@@ -164,8 +164,8 @@
       "description": "Idea or novel to episodes: scripts, character sheets, storyboards, image/video prompts, edit (Chinese docs).",
       "category": "story",
       "source": {
-        "source": "github",
-        "repo": "zenstory-ai/drama-skills",
+        "source": "url",
+        "url": "https://github.com/zenstory-ai/drama-skills.git",
         "sha": "82a1ce5750138ada79be6904d1ec72d6a285105d"
       }
     },
@@ -174,8 +174,8 @@
       "description": "Story to storyboard to Seedance 2.0 shot prompts (Chinese docs).",
       "category": "story",
       "source": {
-        "source": "github",
-        "repo": "liangdabiao/Seedance2-Storyboard-Generator",
+        "source": "url",
+        "url": "https://github.com/liangdabiao/Seedance2-Storyboard-Generator.git",
         "sha": "d8eb796c18ca9d2a6e5880b0b8c0167da4ab6353"
       },
       "skills": [
@@ -198,8 +198,8 @@
       "description": "Official ElevenLabs skills: text-to-speech, sound effects, music, dubbing, voice changer, transcription.",
       "category": "sound",
       "source": {
-        "source": "github",
-        "repo": "elevenlabs/skills",
+        "source": "url",
+        "url": "https://github.com/elevenlabs/skills.git",
         "sha": "0bdec02ae1e9ba27c9e876d2b0e5377ac2de3017"
       },
       "skills": [
@@ -211,8 +211,8 @@
       "description": "Full Suno album pipeline: lyrics, generation, mixing, mastering, music videos, release.",
       "category": "sound",
       "source": {
-        "source": "github",
-        "repo": "bitwize-music-studio/claude-ai-music-skills",
+        "source": "url",
+        "url": "https://github.com/bitwize-music-studio/claude-ai-music-skills.git",
         "sha": "8e0e19c0fe7072830ba2918e351102c3c0be9dc4"
       }
     }

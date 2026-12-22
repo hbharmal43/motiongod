@@ -1,24 +1,31 @@
 #!/usr/bin/env bash
 # Bump every upstream pin to the latest commit on its default branch:
-#   1. rewrites the "sha" of each github / git-subdir entry in .claude-plugin/marketplace.json
-#   2. moves each vendor/ submodule to the same commit
-# Review with `git diff` before committing.
+#   1. rewrites each "sha" in .claude-plugin/marketplace.json
+#   2. records the same commit for the matching vendor/ submodule (no clone needed)
+# Requires: git, python3. Review with `git diff` before committing.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-MKT=.claude-plugin/marketplace.json
-grep -oE '"(repo|url)": "[^"]+", ("path": "[^"]+", )?"sha": "[0-9a-f]{40}"' "$MKT" | while read -r line; do
-  repo=$(echo "$line" | sed -E 's/^"(repo|url)": "([^"]+)".*/\2/')
-  repo=${repo#https://github.com/}; repo=${repo%.git}
-  old=$(echo "$line" | grep -oE '[0-9a-f]{40}')
-  new=$(git ls-remote "https://github.com/$repo" HEAD | cut -f1)
-  if [ -z "$new" ]; then echo "!! $repo: could not resolve HEAD"; continue; fi
-  if [ "$old" != "$new" ]; then
-    sed -i "s/$old/$new/" "$MKT"; echo "bumped $repo ${old:0:7} -> ${new:0:7}"
-  else echo "ok     $repo ${old:0:7}"; fi
-  sub="vendor/${repo#*/}"
-  case "$repo" in remotion-dev/skills) sub=vendor/remotion-skills;; elevenlabs/skills) sub=vendor/elevenlabs-skills;; esac
-  if [ -e "$sub/.git" ]; then
-    git -C "$sub" fetch -q --depth 1 origin "$new" && git -C "$sub" checkout -q "$new"
-  fi
-done
-echo; echo "Done. Review: git diff --submodule"
+PY=$(command -v python3 || command -v python)
+"$PY" - <<'EOF'
+import json, subprocess, configparser
+mp = ".claude-plugin/marketplace.json"
+m = json.load(open(mp, encoding="utf-8"))
+mods = configparser.ConfigParser(); mods.read(".gitmodules")
+url_to_path = {mods[s]["url"].rstrip("/").removesuffix(".git").lower(): mods[s]["path"] for s in mods.sections()}
+for e in m["plugins"]:
+    s = e.get("source")
+    if not isinstance(s, dict) or "sha" not in s: continue
+    url = s.get("url") or f"https://github.com/{s['repo']}"
+    if not url.startswith("http"): url = f"https://github.com/{url}"
+    base = url.rstrip("/").removesuffix(".git")
+    out = subprocess.run(["git", "ls-remote", base + ".git", "HEAD"], capture_output=True, text=True).stdout.split()
+    if not out: print(f"!! {e['name']}: could not resolve HEAD of {base}"); continue
+    new = out[0]
+    print(("bumped " if new != s["sha"] else "ok     ") + f"{e['name']:<22} {s['sha'][:7]} -> {new[:7]}")
+    s["sha"] = new
+    path = url_to_path.get(base.lower())
+    if path:
+        subprocess.run(["git", "update-index", "--cacheinfo", f"160000,{new},{path}"], check=True)
+open(mp, "w", encoding="utf-8", newline="\n").write(json.dumps(m, indent=2, ensure_ascii=False) + "\n")
+EOF
+echo; echo "Done. Review: git diff --cached --submodule; git diff .claude-plugin/marketplace.json"
