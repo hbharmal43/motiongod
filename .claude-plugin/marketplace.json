@@ -1,29 +1,23 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
-  "name": "claude-video-skills",
-  "description": "One-stop marketplace for AI animation, motion graphics and video production: storyboard, animate, VFX, sound, captions and export.",
+  "name": "motiongod",
+  "description": "motiongod: one-stop marketplace for AI animation, motion graphics and video. Storyboard, animate, VFX, sound, captions, export.",
   "owner": {
     "name": "hbharmal43",
     "url": "https://github.com/hbharmal43"
   },
   "plugins": [
     {
-      "name": "video-studio",
+      "name": "motiongod",
       "description": "Master router plus reference skills for Manim, FFmpeg, librosa, WhisperX, Openverse, three.quarks, react-postprocessing, Tweakpane and EffectCraft.",
       "category": "pipeline",
-      "source": "./plugins/video-studio"
+      "source": "./plugins/motiongod"
     },
     {
-      "name": "video-studio-starter",
-      "description": "Bundle: the essentials. video-studio router + HyperFrames, Remotion, cinetic, motion-design, motionmaxxing, reanimate, ElevenLabs.",
-      "category": "bundle",
-      "source": "./plugins/video-studio-starter"
-    },
-    {
-      "name": "video-studio-all",
+      "name": "motiongod-all",
       "description": "Bundle: installs ALL 20 packs (~200 skills) in one go: story, style, engines, 3D, ComfyUI, VFX, sound, music.",
       "category": "bundle",
-      "source": "./plugins/video-studio-all"
+      "source": "./plugins/motiongod-all"
     },
     {
       "name": "reanimate",

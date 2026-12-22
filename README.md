@@ -1,8 +1,8 @@
-# claude-video-skills
+# motiongod
 
 **One repo for everything an AI agent needs to make animation, motion graphics and video:** storyboard → style → animate → VFX → sound → beat-sync → captions → export.
 
-It bundles **20 upstream skill packs (192 skills)** plus **11 original skills**, including a master `video-studio` router that picks the right tool for every stage. It works with Claude Code and any agent that reads `SKILL.md`.
+It bundles **20 upstream skill packs (192 skills)** plus **11 original skills**, including a master `motiongod` router that picks the right tool for every stage. It works with Claude Code, Codex, Gemini CLI, Cursor, Copilot and any agent that reads `SKILL.md`.
 
 ```
 script → storyboard → look → build → VFX → sound → sync → captions → export → review
@@ -15,9 +15,9 @@ script → storyboard → look → build → VFX → sound → sync → captions
 ### Option A: Claude Code plugin marketplace (recommended)
 
 ```bash
-/plugin marketplace add hbharmal43/claude-video-skills
-/plugin install video-studio-starter@claude-video-skills   # 8 essentials, or:
-/plugin install video-studio-all@claude-video-skills       # everything (all 20 plugins)
+/plugin marketplace add hbharmal43/motiongod
+/plugin install motiongod@motiongod        # director + 10 skills + the 7 essential packs
+/plugin install motiongod-all@motiongod    # optional: everything (all 20 plugins)
 ```
 
 See [How to use](#how-to-use) for what each bundle contains. The scripts `./scripts/install-all.sh` / `./scripts/install-all.ps1` do the same from a terminal (`claude plugin …`).
@@ -27,18 +27,45 @@ Each upstream plugin is pinned to a known-good commit. Skills are namespaced (`/
 ### Option B: clone everything locally
 
 ```bash
-git clone --recursive --shallow-submodules https://github.com/hbharmal43/claude-video-skills
+git clone --recursive --shallow-submodules https://github.com/hbharmal43/motiongod
 # or pick only the sources you want:
-git clone https://github.com/hbharmal43/claude-video-skills && cd claude-video-skills
+git clone https://github.com/hbharmal43/motiongod && cd motiongod
 git submodule update --init --depth 1 vendor/hyperframes vendor/reanimate
 ```
 
 All 20 upstream repos live in `vendor/` as git submodules. Two of them are large because they ship demo media: `mg-styles-15` (~570 MB) and `hyperframes` (~560 MB).
 
-### Option C: just the original skills, no plugin system
+### Option C: Codex, Gemini CLI, Cursor, Copilot, OpenCode, Goose, Amp
+
+The skills use the open [Agent Skills](https://agentskills.io) `SKILL.md` format, so they work in any agent that supports it. All of these agents read the shared `~/.agents/skills` folder. The installer copies the skills there:
 
 ```bash
-cp -r plugins/video-studio/skills/* ~/.claude/skills/
+git clone https://github.com/hbharmal43/motiongod && cd motiongod
+
+./scripts/install-agents.sh            # macOS / Linux: motiongod + 7 essential packs
+./scripts/install-agents.ps1           # Windows PowerShell
+```
+
+| Flag (`.sh` / `.ps1`) | Effect |
+|---|---|
+| `--all` / `-All` | Every pack (~200 skills) |
+| `--core` / `-Core` | Only the 11 motiongod skills |
+| `--project` / `-Project` | Install into `./.agents/skills` (this project only) |
+| `--dest DIR` / `-Dest DIR` | Any folder, e.g. `~/.gemini/skills` |
+| `--force` / `-Force` | Overwrite skills that already exist |
+
+Then restart the agent and ask for a video the same way. Gemini CLI can also install straight from GitHub:
+
+```bash
+gemini skills install https://github.com/hbharmal43/motiongod.git --path plugins/motiongod/skills
+```
+
+> Unlike Claude Code plugins, these agents don't namespace skills. If two packs ship a skill with the same name (e.g. `sound-effects`), the first one installed wins. Use `--force` to replace it.
+
+### Option D: Claude Code without the plugin system
+
+```bash
+./scripts/install-agents.sh --dest ~/.claude/skills
 ```
 
 ---
@@ -48,31 +75,30 @@ cp -r plugins/video-studio/skills/* ~/.claude/skills/
 **1. Add the marketplace, then pick a bundle.** Plugins install at user level, so they work in every project.
 
 ```
-/plugin marketplace add hbharmal43/claude-video-skills
+/plugin marketplace add hbharmal43/motiongod
 
-/plugin install video-studio-starter@claude-video-skills   # recommended: 8 essentials
-# or
-/plugin install video-studio-all@claude-video-skills       # everything: all 20 packs, ~200 skills
+/plugin install motiongod@motiongod        # recommended: director + essentials
+# optional, everything: all 20 packs, ~200 skills
+/plugin install motiongod-all@motiongod
 
 /reload-plugins
 ```
 
 | Install | You get |
 |---|---|
-| `video-studio` | Just the director/router and the 10 library skills (Manim, FFmpeg, librosa, WhisperX, Openverse…) |
-| `video-studio-starter` | `video-studio` + HyperFrames, Remotion, cinetic, motion-design, motionmaxxing, reanimate, ElevenLabs |
-| `video-studio-all` | Every pack in this marketplace, including Blender, ComfyUI, shaders, Suno music, and the story/drama packs |
-| `<any pack>` | One pack on its own, e.g. `/plugin install blender-agent-skills@claude-video-skills` |
+| `motiongod` | The director/router + 10 library skills (Manim, FFmpeg, librosa, WhisperX, Openverse…), **and it auto-installs** HyperFrames, Remotion, cinetic, motion-design, motionmaxxing, reanimate, ElevenLabs |
+| `motiongod-all` | Every pack in this marketplace, including Blender, ComfyUI, shaders, Suno music, and the story/drama packs |
+| `<any pack>` | One pack on its own, e.g. `/plugin install blender-agent-skills@motiongod` |
 
 > Adding the marketplace only makes the plugins available. A bundle installs its plugins for you. Uninstalling a bundle leaves them in place; run `claude plugin prune` to remove the ones nothing needs anymore.
 
-**2. Add anything else à la carte** whenever a job needs it, e.g. `/plugin install comfy@claude-video-skills`.
+**2. Add anything else à la carte** whenever a job needs it, e.g. `/plugin install comfy@motiongod`.
 
-**3. Ask in plain words.** No command is needed, because Claude picks up `video-studio` from its description:
+**3. Ask in plain words.** No command is needed, because Claude picks up `motiongod` from its description:
 
 > "Make a 30-second 9:16 launch video for my app, synthwave style, with music and captions"
 
-It asks about format, length and deliverable. Then it picks a style and an engine, finds music (Openverse) and maps its beats (librosa), builds the scenes on those beats, adds a voiceover and word-timed captions (WhisperX), and exports to MP4 (FFmpeg). To force it, type `/video-studio:video-studio <your request>`.
+It asks about format, length and deliverable. Then it picks a style and an engine, finds music (Openverse) and maps its beats (librosa), builds the scenes on those beats, adds a voiceover and word-timed captions (WhisperX), and exports to MP4 (FFmpeg). To force it, type `/motiongod:motiongod <your request>`.
 
 **More prompts to try**
 
@@ -98,17 +124,17 @@ It asks about format, length and deliverable. Then it picks a style and an engin
 
 ## Start here
 
-Ask your agent for a video. The **`video-studio`** skill loads first, locks the brief (aspect, length, fps, deliverable), picks one engine, and routes each stage to its specialist. See [`plugins/video-studio/skills/video-studio/SKILL.md`](plugins/video-studio/skills/video-studio/SKILL.md). Every one of the 192 upstream skills is indexed in [`references/catalog.md`](plugins/video-studio/skills/video-studio/references/catalog.md).
+Ask your agent for a video. The **`motiongod`** skill loads first, locks the brief (aspect, length, fps, deliverable), picks one engine, and routes each stage to its specialist. See [`plugins/motiongod/skills/motiongod/SKILL.md`](plugins/motiongod/skills/motiongod/SKILL.md). Every one of the 192 upstream skills is indexed in [`references/catalog.md`](plugins/motiongod/skills/motiongod/references/catalog.md).
 
 ---
 
 ## What's inside
 
-### Original skills (`video-studio` plugin)
+### Original skills (`motiongod` plugin)
 
 | Skill | What it does |
 |---|---|
-| `video-studio` | Master router: brief → pipeline → right skill for each stage |
+| `motiongod` | Master router: brief → pipeline → right skill for each stage |
 | `mg-styles` | 15 proven motion styles with one-shot prompts, rubric, render harness |
 | `manim` | Formulas, graphs and math explainers as smooth animation |
 | `ffmpeg` | Encode, mux, loudness-normalize, burn captions, resize, GIF, concat |
@@ -158,11 +184,12 @@ These are installed from pip/npm/your package manager, not vendored.
 ## Repo layout
 
 ```
-.claude-plugin/marketplace.json   # one marketplace: 20 plugins + 2 bundles, commit-pinned
-plugins/video-studio/             # original skills (router + 10 reference skills)
-plugins/video-studio-{starter,all}/ # bundle plugins (dependencies only)
+.claude-plugin/marketplace.json   # one marketplace: 20 plugins + 1 bundle, commit-pinned
+plugins/motiongod/             # original skills (router + 10 reference skills)
+plugins/motiongod-all/            # bundle plugin: installs every pack
 vendor/                           # 20 upstream repos as shallow git submodules
-scripts/install-all.{sh,ps1}      # install every plugin in one go
+scripts/install-all.{sh,ps1}      # Claude Code: install every plugin in one go
+scripts/install-agents.{sh,ps1}   # Codex / Gemini / Cursor / Copilot: copy skills to ~/.agents/skills
 scripts/update-pins.sh            # bump submodules + marketplace SHAs to latest upstream
 ```
 

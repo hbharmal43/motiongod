@@ -1,0 +1,32 @@
+{
+  "name": "motiongod",
+  "version": "0.1.0",
+  "description": "motiongod: AI motion-graphics & video director. Routes every stage (story, style, engine, VFX, sound, beat-sync, captions, export) and ships skills for Manim, FFmpeg, librosa, WhisperX, Openverse, three.quarks, react-postprocessing, Tweakpane, EffectCraft and 15 MG styles. Auto-installs HyperFrames, Remotion, cinetic, motion-design, motionmaxxing, reanimate and ElevenLabs.",
+  "author": {
+    "name": "hbharmal43",
+    "url": "https://github.com/hbharmal43"
+  },
+  "homepage": "https://github.com/hbharmal43/motiongod",
+  "repository": "https://github.com/hbharmal43/motiongod",
+  "license": "MIT",
+  "keywords": [
+    "video",
+    "animation",
+    "motion-graphics",
+    "remotion",
+    "hyperframes",
+    "manim",
+    "ffmpeg",
+    "captions",
+    "vfx"
+  ],
+  "dependencies": [
+    "hyperframes",
+    "remotion",
+    "cinetic",
+    "motion-design",
+    "motionmaxxing",
+    "reanimate",
+    "elevenlabs"
+  ]
+}
