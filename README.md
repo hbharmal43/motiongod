@@ -48,6 +48,56 @@ cp -r plugins/video-studio/skills/* ~/.claude/skills/
 
 ---
 
+## How to use
+
+**1. Install once.** Plugins install at user level, so they work in every project.
+
+```
+/plugin marketplace add hbharmal43/claude-video-skills
+/plugin install video-studio@claude-video-skills
+/reload-plugins
+```
+
+> Adding the marketplace only makes the plugins available. You still need `/plugin install` for each one you want.
+
+**2. Add the engine you'll build with.** `video-studio` is the director, and the specialists live in the other plugins. A good starter set:
+
+```
+/plugin install hyperframes@claude-video-skills      # HTML → video (easiest)
+/plugin install motion-design@claude-video-skills    # timing / easing taste
+/plugin install elevenlabs@claude-video-skills       # voiceover / SFX (needs API key)
+```
+
+Or install all 20 with `./scripts/install-all.ps1` (Windows) or `./scripts/install-all.sh` (macOS/Linux).
+
+**3. Ask in plain words.** No command is needed, because Claude picks up `video-studio` from its description:
+
+> "Make a 30-second 9:16 launch video for my app, synthwave style, with music and captions"
+
+It asks about format, length and deliverable. Then it picks a style and an engine, finds music (Openverse) and maps its beats (librosa), builds the scenes on those beats, adds a voiceover and word-timed captions (WhisperX), and exports to MP4 (FFmpeg). To force it, type `/video-studio:video-studio <your request>`.
+
+**More prompts to try**
+
+| Prompt | Routes to |
+|---|---|
+| "Rebuild the hero animation on stripe.com in my project" | `reanimate` |
+| "Explain the Pythagorean theorem as a 45-second Manim video with voiceover" | `manim` + `elevenlabs` + `whisperx` |
+| "Turn this script into a shot list and keyframe prompts" | `cinematic-director` |
+| "Make a 3D product turntable of my logo in Blender" | `blender-agent-skills` |
+| "Make a lyric video for this song, cuts on the beat" | `librosa` + `whisperx` + engine |
+
+**What your machine needs** depends on the engine:
+
+| For | Install |
+|---|---|
+| Code-rendered video (HyperFrames, Remotion, cinetic, mg-styles) | Node 20+, Chrome/Chromium, ffmpeg |
+| Manim, librosa, WhisperX scripts | Python 3.10+ (WhisperX benefits from an NVIDIA GPU) |
+| 3D | Blender |
+| AI generation | ComfyUI (local GPU) |
+| Voice, SFX, music | ElevenLabs API key or Suno account. Skills ask before spending credits. |
+
+---
+
 ## Start here
 
 Ask your agent for a video. The **`video-studio`** skill loads first, locks the brief (aspect, length, fps, deliverable), picks one engine, and routes each stage to its specialist. See [`plugins/video-studio/skills/video-studio/SKILL.md`](plugins/video-studio/skills/video-studio/SKILL.md). Every one of the 192 upstream skills is indexed in [`references/catalog.md`](plugins/video-studio/skills/video-studio/references/catalog.md).
